@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "newtorob.portal",
+  "name": "Portal",
+  "version": "1.0.0",
+  "author": "Rob Newton",
+  "license": "AGPL-3.0",
+  "description": "Peel any live cropped slice off any window and carry it across Hyprland workspaces as a floating glass portal. Drag a region to cut, scroll to zoom, Shift+scroll for opacity, hover to peek the full window, flick to a screen edge to dock, freeze to pin, copy image or OCR text, or toggle ghost click-through.",
+  "kinds": [
+    "bar-widget",
+    "overlay"
+  ],
+  "entryPoints": {
+    "barWidget": "Widget.qml",
+    "overlay": "PortalOverlay.qml"
+  },
+  "barWidget": {
+    "displayName": "Portal",
+    "description": "Cut live cropped portals off any window and float them across workspaces. Left-click opens the glass cutter; right-click docks/undocks portals (or quick-peels the active window); middle-click closes all portals.",
+    "category": "Productivity",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "showLabel": true,
+      "defaultOpacity": 96,
+      "edgeDock": true,
+      "maxPortals": 6,
+      "showOcr": true
+    },
+    "schema": [
+      {
+        "key": "showLabel",
+        "type": "boolean",
+        "label": "Show label in the bar",
+        "defaultValue": true,
+        "description": "Off shows only the portal icon (and count dot when portals are active)."
+      },
+      {
+        "key": "defaultOpacity",
+        "type": "integer",
+        "label": "Default portal opacity (%)",
+        "min": 40,
+        "max": 100,
+        "step": 5,
+        "defaultValue": 96
+      },
+      {
+        "key": "edgeDock",
+        "type": "boolean",
+        "label": "Magnetic screen-edge docking",
+        "defaultValue": true,
+        "description": "Drag a portal to the left or right edge of the screen to fold it into a glowing edge tab."
+      },
+      {
+        "key": "maxPortals",
+        "type": "integer",
+        "label": "Maximum simultaneous portals",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "defaultValue": 6
+      },
+      {
+        "key": "showOcr",
+        "type": "boolean",
+        "label": "Show OCR copy button in portal toolbar",
+        "defaultValue": true,
+        "description": "Uses local tesseract + wl-copy to extract text directly from a live or frozen portal."
+      }
+    ]
+  },
+  "keepLoaded": true
+}
