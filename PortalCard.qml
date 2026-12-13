@@ -231,6 +231,31 @@ PanelWindow {
     })
   }
 
+  // Send extracted OCR text over stdin, never process arguments or environment,
+  // so sensitive text from screen regions is never exposed to local process
+  // inspection.
+  function copyTextViaStdin(raw) {
+    if (wlCopyTextProc.running) wlCopyTextProc.running = false
+    wlCopyTextProc.pendingText = raw
+    wlCopyTextProc.stdinEnabled = true
+    wlCopyTextProc.running = true
+  }
+
+  Process {
+    id: wlCopyTextProc
+    property string pendingText: ""
+    command: ["wl-copy", "--type", "text/plain;charset=utf-8"]
+    stdinEnabled: true
+    onStarted: {
+      write(pendingText)
+      pendingText = ""
+      stdinEnabled = false
+    }
+    onExited: {
+      pendingText = ""
+    }
+  }
+
   Process {
     id: ocrProc
     stdout: StdioCollector {
@@ -244,7 +269,7 @@ PanelWindow {
           Quickshell.execDetached(["rm", "-f", "--", clipPath])
         }
         if (raw.length > 0) {
-          Quickshell.execDetached(["wl-copy", "--", raw])
+          panelWin.copyTextViaStdin(raw)
           panelWin.showToast("Copied " + raw.length + " chars (OCR)")
         } else {
           panelWin.showToast("No readable text found")
